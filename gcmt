@@ -1,0 +1,27 @@
+#!/bin/bash
+
+# Prompt for commit message
+read -p "Enter commit message: " msg
+
+# Check if empty
+if [ -z "$msg" ]; then
+    echo "Commit message cannot be empty."
+    exit 1
+fi
+
+# Show status so you see what you're about to commit
+git status
+
+# Confirm before proceeding
+read -p "Proceed with adding ALL files, committing, and pushing? (y/n): " confirm
+if [ "$confirm" != "y" ]; then
+    echo "Cancelled."
+    exit 1
+fi
+
+# Add EVERYTHING (including deletions)
+git add -A
+
+# Commit and push
+git commit -m "$msg"
+git push
